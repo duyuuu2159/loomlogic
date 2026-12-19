@@ -1,0 +1,28 @@
+{
+  "name": "loomlogic",
+  "version": "1.0.0",
+  "description": "A bilingual offline ribbon puzzle with a unique-solution generator and a daily loom.",
+  "license": "MIT",
+  "private": true,
+  "main": "loom.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/loom.test.cjs tests/journal.test.cjs tests/build.test.cjs",
+    "build": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "files": [
+    "index.html",
+    "style.css",
+    "loom.js",
+    "journal.js",
+    "art.js",
+    "app.js",
+    "tools",
+    "tests",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "docs"
+  ],
+  "keywords": ["puzzle", "weaving", "offline", "logic", "svg"]
+}

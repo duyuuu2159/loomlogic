@@ -1,0 +1,41 @@
+name: Check LoomLogic
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: npm run build
+      - if: matrix.node == 24
+        uses: actions/upload-artifact@v4
+        with:
+          name: loomlogic
+          path: dist/loomlogic.html
+  browser:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --ignore-scripts --no-package-lock playwright-core@1.52.0
+      - run: npm run build
+      - run: npm run test:browser
+        env:
+          BROWSER_EXE: 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+          STUDIO_PATH: dist/loomlogic.html
+          QA_OUT: qa
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence
+          path: qa/

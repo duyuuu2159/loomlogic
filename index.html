@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2528">
+  <meta name="description" content="A quiet, offline logic puzzle. Slide embroidered ribbons into place, one stitch at a time.">
+  <title>LoomLogic</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2528'/%3E%3Cpath d='M16 3 29 16 16 29 3 16ZM16 11 21 16 16 21 11 16Z' fill='none' stroke='%23ecc786' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="loom.js"></script>
+  <script defer src="journal.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span id="logo"></span>LoomLogic</div>
+      <nav id="nav">
+        <button id="patterns"></button>
+        <button id="daily"></button>
+        <button id="help"></button>
+        <button id="audio" aria-pressed="false"></button>
+        <button id="language"></button>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="name">
+        <div id="scene"></div>
+        <div id="chapter" class="label"></div>
+        <h1 id="name"></h1>
+        <p id="goal"></p>
+      </section>
+      <section id="loom" aria-describedby="goal">
+        <div id="targets" role="list"></div>
+        <span id="announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
+        <div class="surface">
+          <div id="fabric"></div>
+          <div class="rail" id="left"></div>
+          <div class="rail" id="right"></div>
+        </div>
+      </section>
+      <section class="tools" id="tools">
+        <dl>
+          <div><dt class="label" id="movesText"></dt><dd id="moves"></dd></div>
+          <div><dt class="label" id="parText"></dt><dd id="par"></dd></div>
+          <div><dt class="label" id="matchesText"></dt><dd id="matches"></dd></div>
+        </dl>
+        <div class="actions">
+          <button class="primary" id="hint"></button>
+          <button class="outlined" id="undo"></button>
+          <button class="outlined" id="redo"></button>
+          <button class="outlined" id="reset"></button>
+        </div>
+        <p id="feedback" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </main>
+    <footer>
+      <div id="shortcuts"></div>
+      <div id="saved"></div>
+    </footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-body">
+      <button id="close"></button>
+      <h2 id="dialogTitle"></h2>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <noscript>Enable JavaScript to play LoomLogic. 请启用 JavaScript 后再开始游戏。</noscript>
+</body>
+</html>
