@@ -46,6 +46,16 @@
     return { rows, current, matches, filled, solved };
   }
 
+  // This is a readout of the visible clues, not a call to the solver.
+  function audit(puzzle, board) {
+    const columns = puzzle.totals.map((target, column) => ({
+      column, target, current: board.current[column], needed: target - board.current[column]
+    }));
+    const empty = puzzle.pins.filter(([row, column]) => board.rows[row][column] !== '1')
+      .map(([row, column]) => ({ row, column }));
+    return { columns, empty };
+  }
+
   // Enumerate placements, not paths. Order the most constrained ribbons first.
   // Suffix bounds give the minimum / maximum possible contributions to each
   // column from *all remaining* ribbons, including those constrained by rings.
@@ -243,5 +253,5 @@
     throw new Error('No unique fabric for ' + id);
   }
 
-  return { rotate, progress, solutions, shiftRow, distance, hint, generate, isDate, size };
+  return { rotate, progress, audit, solutions, shiftRow, distance, hint, generate, isDate, size };
 });

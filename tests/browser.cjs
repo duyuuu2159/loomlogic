@@ -74,6 +74,9 @@ async function main() {
     await fits(tab);
     await shot(tab, 'desktop');
     step('First paint, visible counters and desktop layout');
+    await press('c'); assert.equal(await get('#dialogTitle'), 'Check weave');
+    assert.equal(await tab.locator('#weaveReport tbody tr').count(), 5);
+    await press('Escape'); await moves(0);
 
     await click('#help');
     assert.equal(await get('#dialogTitle'), 'How to play');
@@ -203,6 +206,12 @@ async function main() {
     await touch.tap('[data-level="24"]');
     await touch.tap('#language');
     await touch.locator('#name').getByText('极光', { exact: true }).waitFor();
+    await touch.tap('#inspect');
+    assert.match(await touch.innerText('#weaveReport'), /金环/);
+    await touch.locator('[data-inspect-row]').first().tap();
+    assert.equal(await touch.innerText('#moves'), '0');
+    assert.equal(await touch.locator('.arrow:focus').count(), 1);
+    step('Read-only weave check, keyboard shortcut and touch navigation to an empty ring');
     await touch.tap('#hint');
     await touch.locator('.suggested').waitFor();
     await fits(touch);

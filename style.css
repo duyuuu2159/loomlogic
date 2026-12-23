@@ -189,13 +189,15 @@ dl > div { min-width: 22%; }
 dd { font: 35px/1.2 var(--serif); margin-top: 7px; font-variant-numeric: lining-nums; }
 .actions { display: grid; grid-template-columns: 1fr repeat(3, 48px); gap: 10px; }
 .actions button { min-height: 52px; }
-#feedback {
-  position: absolute;
-  color: var(--gold);
-  font-size: .9rem;
-  top: calc(100% + 13px);
-  line-height: 1.4;
-}
+.review-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+#feedback { color: var(--gold); font-size: .9rem; line-height: 1.4; }
+#inspect { flex: none; padding: 0 4px; color: var(--green); font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+#weaveReport table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#weaveReport th, #weaveReport td { text-align: left; padding: 6px 3px; border-bottom: 1px solid var(--line); font-size: .91rem; }
+#weaveReport .gap { color: var(--gold); }
+#weaveReport .matched { color: var(--green); }
+#weaveReport h3 { margin-top: 18px; }
+#weaveReport button { width: 100%; margin-top: 8px; font-size: .92rem; }
 footer { min-height: clamp(76px, 12vh, 108px); border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem; }
 #shortcuts { gap: clamp(18px, 3vw, 40px); }
 .shortcut, #saved { gap: 8px; }
@@ -259,7 +261,7 @@ h3 { font: 600 1rem/1.44 var(--sans); color: var(--ivory); }
   h1 { font-size: 46px; margin: 6px 0 10px; }
   dl { margin: 16px 0 18px; padding-top: 16px; }
   #loom { width: min(100%, max(435px, 70vh)); justify-self: center; }
-  #feedback { top: calc(100% + 8px); }
+  .review-line { margin-top: 2px; }
 }
 @media (max-width: 1000px) {
   #loom { --rail: 40px; }
@@ -301,7 +303,7 @@ h3 { font: 600 1rem/1.44 var(--sans); color: var(--ivory); }
   dl > div { min-width: 0; display: flex; gap: 9px; align-items: center; }
   dd { font: 500 1.1rem/1.35 var(--sans); margin: 0; }
   .actions { grid-template-columns: 1fr repeat(3, 53px); }
-  #feedback { position: static; text-align: center; min-height: 43px; padding-top: 10px; }
+  .review-line { margin-top: 3px; }
   footer { min-height: 66px; justify-content: center; }
   #shortcuts { display: none; }
 }

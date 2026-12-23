@@ -13,6 +13,7 @@ Open **index.html** in a modern browser. No installation, account, server, web f
 - A counter such as **2 / 3** means two bright diamonds are visible in this column, but three are needed. Match every counter.
 - Slide a whole ribbon one place left or right. Diamonds wrap around at the edges.
 - Starting with pattern 07, every fixed gold ring must **also** contain a diamond. All-green counters alone may not be enough.
+- **Check weave** (C) compares every column to its target. Select an empty ring to focus that row. This does not use a hint, take a move or disqualify a perfect result.
 - **Par** is the exact minimum number of moves from the start. Undo removes a move. Reach par without using a hint to earn a gold mark.
 - On completion, download an original SVG postcard of the fabric. It is an image, not a save file.
 

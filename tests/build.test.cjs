@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const { inline, build } = require('../tools/inline.cjs');
 const Art = require('../art.js');
 const Loom = require('..');
@@ -42,9 +42,30 @@ test('CLI writes a reproducible UTF-8 page at a nested path with spaces', () => 
 test('builder refuses to overwrite the input HTML or other source files', () => {
   const original = fs.readFileSync(path.join(root, 'index.html'));
   for (const name of ['index.html', 'app.js', 'loom.js']) {
-    assert.throws(() => build(path.join(root, name)), /separate/);
+    assert.throws(() => build(path.join(root, name)), /与源码分离/);
   }
   assert.deepEqual(fs.readFileSync(path.join(root, 'index.html')), original);
+});
+
+test('builder CLI has Chinese help and rejects surplus output paths without writing', () => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'loomlogic-cli-'));
+  const cli = path.join(root, 'tools', 'inline.cjs');
+  try {
+    const help = spawnSync(process.execPath, [cli, '--help'], { cwd: folder, encoding: 'utf8' });
+    assert.equal(help.status, 0, help.stderr);
+    assert.match(help.stdout, /用法：node tools\/inline\.cjs/);
+    assert.equal(help.stderr, '');
+
+    const extra = spawnSync(process.execPath,
+      [cli, 'first.html', 'ignored.html'], { cwd: folder, encoding: 'utf8' });
+    assert.equal(extra.status, 2);
+    assert.match(extra.stderr, /只接受一个输出路径/);
+    assert.doesNotMatch(extra.stderr, /\n\s+at /);
+    assert.equal(fs.existsSync(path.join(folder, 'first.html')), false);
+    assert.equal(fs.existsSync(path.join(folder, 'ignored.html')), false);
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 test('postcard escapes user-facing text and contains no active links or scripts', () => {

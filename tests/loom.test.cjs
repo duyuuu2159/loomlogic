@@ -19,6 +19,33 @@ function oracle({ rows, totals, pins }) {
   return answers;
 }
 
+test('weave check reports surpluses and deficits, not suggested moves', () => {
+  const game = all[0], board = L.progress(game, zero(game));
+  const { columns, empty } = L.audit(game, board);
+  assert.equal(columns.filter(c => !c.needed).length, board.matches);
+  assert.equal(columns.reduce((sum, c) => sum + c.needed, 0), 0);
+  assert.ok(columns.some(c => c.needed < 0));
+  assert.ok(columns.some(c => c.needed > 0));
+  assert.deepEqual(empty, []);
+});
+test('ring checks track current positions and leave board and puzzle intact', () => {
+  for (const game of all.slice(6)) {
+    const board = L.progress(game, zero(game));
+    const before = JSON.stringify([game, board]);
+    const { empty } = L.audit(game, board);
+    assert.equal(empty.length, game.pins.length - board.filled);
+    for (const { row, column } of empty) assert.equal(board.rows[row][column], '0');
+    assert.equal(JSON.stringify([game, board]), before);
+  }
+});
+test('a completed weave has neither column differences nor empty rings', () => {
+  for (const game of [...all, L.generate('2026-12-22')]) {
+    const { columns, empty } = L.audit(game, L.progress(game, L.solutions(game)[0]));
+    assert.ok(columns.every(c => c.needed === 0));
+    assert.deepEqual(empty, []);
+  }
+});
+
 test('rotations wrap in either direction and preserve a full cycle', () => {
   assert.equal(L.rotate('10011', -1), '00111');
   assert.equal(L.rotate('10011', 1), '11001');

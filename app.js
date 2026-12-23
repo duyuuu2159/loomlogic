@@ -95,6 +95,8 @@
     button('undo', 'undo', say('Undo', '撤销'));
     button('redo', 'redo', say('Redo', '重做'));
     button('reset', 'reset', say('Restart', '重新开始'));
+    $('inspect').textContent = say('Check weave', '核对织样');
+    label('inspect', say('Check weave without a hint (C)', '核对织样，不计提示（C）'));
     soundButton();
     label('language', say('切换到中文', 'Switch to English'));
     $('language').textContent = say('中文', 'EN');
@@ -180,6 +182,31 @@
     persist();
   }
 
+  function inspect() {
+    const { columns, empty } = Loom.audit(game(), book.run.board);
+    const rows = columns.map(({ column, target, current, needed }) => {
+      const state = needed === 0 ? say('Matched', '已达标')
+        : needed > 0 ? say(`Need ${needed}`, `少 ${needed} 针`) : say(`${-needed} extra`, `多 ${-needed} 针`);
+      return `<tr><th scope="row">${column+1}</th><td>${current} / ${target}</td>
+        <td class="${needed ? 'gap' : 'matched'}">${state}</td></tr>`;
+    }).join('');
+    let pins = '';
+    if (game().pins.length) {
+      pins = `<h3>${say('Empty gold rings', '未填满的金环')} · ${empty.length}</h3>`;
+      pins += empty.map(({ row, column }) =>
+        `<button class="outlined" data-inspect-row="${row}">${say(
+          `Select row ${row+1} · ring in column ${column+1}`,
+          `定位第 ${row+1} 行 · 金环在第 ${column+1} 列`)}</button>`
+      ).join('') || `<p>${say('All rings filled.', '金环已全部填满。')}</p>`;
+    }
+    show('inspect', say('Check weave', '核对织样'), `<div id="weaveReport">
+      <p>${say('Read the clues without using a hint or spending a move.', '只核对当前针数和金环，不消耗步数，不计入提示。')}</p>
+      <table><thead><tr><th scope="col">${say('Column', '列')}</th>
+      <th scope="col">${say('Now / goal', '当前 / 目标')}</th><th scope="col">${say('Status', '差额')}</th></tr></thead>
+      <tbody>${rows}</tbody></table>${pins}</div>
+      ${modalButton('close', say('Back to the loom', '返回织机'))}`);
+  }
+
   function showHint() {
     if (book.run.board.solved) return result();
     suggestion = book.run.tip();
@@ -252,6 +279,9 @@
       <h3>${say('3. Fill the rings', '3. 填满金环')}</h3>
       <p>${say('From pattern 07, every gold ring must also hold a diamond. Gold rings never move.',
         '从第 07 关开始，固定不动的金环里也必须有菱形。')}</p>
+      <h3>${say('Check the weave (C)', '核对织样（C）')}</h3>
+      <p>${say('Compare current and target counts. Select an empty ring to focus its row without using a hint.',
+        '查看每列多几针或少几针。点未填满的金环可以定位到对应行，不算使用提示。')}</p>
       <h3>${say('Try for a perfect weave', '挑战完美织样')}</h3>
       <p>${say('Par is the fewest possible moves. Finish at par without hints for a gold mark. Undo removes a move. A hint highlights one optimal slide, but never plays it for you.',
         '最优步数是理论最少步数。无提示且以最优步数完成可获得金色标记。撤销会减去一步，提示只标出最优方向，不代替你操作。')}</p>
@@ -309,12 +339,20 @@
   $('undo').onclick = () => act('undo');
   $('redo').onclick = () => act('redo');
   $('hint').onclick = showHint;
+  $('inspect').onclick = inspect;
   $('reset').onclick = reset;
   $('close').onclick = () => $('dialog').close();
   $('content').onclick = event => {
     const el = event.target.closest('button');
     if (!el) return;
     if (el.dataset.level) return choose(Number(el.dataset.level));
+    if (el.dataset.inspectRow !== undefined) {
+      selected = Number(el.dataset.inspectRow);
+      $('dialog').close();
+      $('left').children[selected].focus();
+      highlight();
+      return;
+    }
     switch (el.dataset.action) {
       case 'close': return $('dialog').close();
       case 'restart':
@@ -384,6 +422,7 @@
     } else if (key === 'z' && !event.shiftKey) act('undo');
     else if (key === 'y' || (key === 'z' && event.shiftKey)) act('redo');
     else if (key === 'h') showHint();
+    else if (key === 'c') inspect();
     else if (key === '?') help();
     else return;
     event.preventDefault();
