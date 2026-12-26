@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/loomlogic/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # LoomLogic · 经纬织局
 
 [English](README.md) · [求解原理](docs/SOLVER.md) · [MIT 许可](LICENSE)
